@@ -1,0 +1,4 @@
+# Desktop tests & offline evaluation dependencies.
+# On MaixCAM2, `maix`, `Pillow`, `numpy`, and `opencv-python` are preinstalled by the device OS.
+Pillow>=10.0.0
+numpy>=1.24.0

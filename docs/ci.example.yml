@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install desktop dependencies
+        run: pip install -r requirements.txt
+      - name: Run offline unit & integration tests
+        run: python test_fitness.py
+      - name: Build MaixCAM2 MaixApp package
+        run: |
+          python build_package.py dist/CoNest-Fit-0.1.0.zip
+          python -c "import zipfile; z=zipfile.ZipFile('dist/CoNest-Fit-0.1.0.zip'); print('\n'.join(z.namelist())); assert 'apps/conest_fit/main.py' in z.namelist()"

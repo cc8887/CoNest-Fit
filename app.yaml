@@ -1,0 +1,18 @@
+id: conest_fit
+name: CoNest Fit
+name[zh]: CoNest Fit
+version: 0.1.0
+icon: icon.png
+author: CoNest
+desc: Pure-vision gym workout tracker using MaixCAM2 Pose + Face lock and OpenBMB vision model with one-more-rep catalog
+desc[zh]: 纯视觉健身房多人群体目标锁定 · 动作库收敛与组数/时间节奏记录
+files:
+  - app.yaml
+  - main.py
+  - exercise_catalog.py
+  - pose_tracker.py
+  - workout_engine.py
+  - workout_log.py
+  - fitness_ui.py
+  - catalog_data.json
+  - icon.png

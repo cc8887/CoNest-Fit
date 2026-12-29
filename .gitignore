@@ -1,0 +1,42 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Build & release artifacts
+dist/
+build/
+.artifacts/
+*.zip
+
+# Local secrets, credentials & device state (NEVER commit)
+.env
+.env.*
+!.env.example
+*.key
+*.token
+*.bin
+fitness_log.json
+o5-pairing.json
+o5_conest_config.json
+
+# Test media & scratch outputs
+*.mp4
+*.mov
+*.m4s
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+!docs/*.jpg
+!docs/*.png
+reports/
+scratch/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
